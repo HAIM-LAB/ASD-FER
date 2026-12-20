@@ -46,11 +46,19 @@ The dataset has an imbalanced class distribution.
 
 This class imbalance should be considered when training and evaluating models. We recommend reporting class-sensitive metrics, including macro-averaged F1-score and balanced accuracy, alongside overall accuracy.
 
-## Loading the Labels
+## Annotation File
 
-When loading the dataset, use the parent folder name as the image's emotion label. For example, an image stored in Happy/ receives the label Happy.
+No facial images are included in this repository. The emotion labels are provided in:
 
-Researchers should preserve this folder structure when preparing the dataset for training and evaluation.
+- `ASD-FER_annotations.xlsx` (with a README sheet and class summary)
+- `ASD-FER_annotations.csv` (same annotations, for scripts)
+
+Each row gives the `file_name`, the image's relative path in the Kaggle download (`kaggle_rel_path`), a SHA-256 checksum of the original file (`kaggle_sha256`), and the emotion label (`emotion`, `label_id`: 0=angry, 1=fear, 2=happy, 3=neutral, 4=sad, 5=surprise).
+
+To use the benchmark:
+
+1. Download the original dataset from Kaggle: https://www.kaggle.com/datasets/shafi420/facial
+2. Match each annotation row to its image using `kaggle_rel_path`, and verify it with `kaggle_sha256`.
 
 ## Research Framework
 
@@ -92,7 +100,7 @@ The source facial images were obtained from the publicly available Kaggle datase
 
 ASD-FER introduces six-class emotion annotations for research purposes. Please cite the original dataset and the associated ASD-FER research paper when using this benchmark.
 
-**Image reuse and redistribution:** Please review the original dataset's license and terms before downloading, redistributing, or republishing the facial images. Public availability does not by itself establish unrestricted reuse rights. If this repository distributes only annotations, scripts, or metadata, users may need to obtain the images directly from the original source, subject to its terms.
+**Image reuse and redistribution:** Please review the original dataset's license and terms before downloading, redistributing, or republishing the facial images. Public availability does not by itself establish unrestricted reuse rights. This repository distributes only annotations and code; users must obtain the images directly from the original source, subject to its terms.
 
 ## Reproducibility
 
@@ -126,7 +134,7 @@ Please also cite the original source dataset:
 ```bibtex
 @misc{shafi420_facial_asd_2022,
   author       = {shafi420},
-  title        = {Facial_data_asd: Dataset for ASD and non-ASD facial image classification},
+  title        = {Facial\_data\_ASD: Dataset for {ASD} and non-{ASD} Facial Image Classification},
   year         = {2022},
   howpublished = {Kaggle},
   url          = {https://www.kaggle.com/datasets/shafi420/facial}
